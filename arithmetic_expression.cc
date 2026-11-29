@@ -23,7 +23,7 @@
     do {                                                                \
         if (g__log__mode_instruct) {                                    \
             int indent = g_lcb_count*4;                                 \
-            if (g__log__mode_instruct_dia) fprintf(stderr,"%s%s:%03d:%02d %02d: ", g_ln_count&1?"\033[48;2;55;55;55m":"", g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), indent+1); \
+            if (g__log__mode_instruct_dia) fprintf(stderr,"%s%s:%03d:%02d: ", g_ln_count&1?"\033[48;2;55;55;55m":"", g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1)); \
             const char*s = "\0";                                        \
             if (g__log__line_content_showed_map.find(g_ln_count) == g__log__line_content_showed_map.end()) { \
                 s = g__log__line_content;                               \
@@ -36,7 +36,7 @@
                 if (op[strlen(op)-1] == ':') fprintf(stderr, "%-15s %-*s", op, 28- indent, opd); \
                 else fprintf(stderr, "    %-11s %-*s", op, 28 - indent, opd); \
             }                                                           \
-            if (g__log__mode_instruct_dia) fprintf(stderr," | %03d:%02d %-50s", g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), s); \
+            if (g__log__mode_instruct_dia) fprintf(stderr," | %03d %-50s", g_ln_count, s); \
             if (g__log__mode_instruct_dia) fprintf(stderr," | %04d %-30s%s\n", __LINE__, __func__, "\033[0m"); \
             else fprintf(stderr,"\n");                                  \
         }                                                               \
