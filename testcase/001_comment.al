@@ -2,7 +2,7 @@
 // comment
 printf(0 // comment - reuse prev state for following line
       );
-printf(1; // comment - normal case
+printf(1); // comment - normal case
 printf( (/* comment */ 2) );
 
 /*
