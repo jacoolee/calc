@@ -23,7 +23,7 @@
     do {                                                                \
         if (g__log__mode_instruct) {                                    \
             int indent = g_lcb_count*4;                                 \
-            if (g__log__mode_instruct_dia) fprintf(stderr,"%s%s:%03d:%02d: ", g_ln_count&1?"\033[48;2;55;55;55m":"", g_filename, g_ln_count, indent+1); \
+            if (g__log__mode_instruct_dia) fprintf(stderr,"%s%s:%03d:%02d %02d: ", g_ln_count&1?"\033[48;2;55;55;55m":"", g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), indent+1); \
             const char*s = "\0";                                        \
             if (g__log__line_content_showed_map.find(g_ln_count) == g__log__line_content_showed_map.end()) { \
                 s = g__log__line_content;                               \
@@ -36,7 +36,7 @@
                 if (op[strlen(op)-1] == ':') fprintf(stderr, "%-15s %-*s", op, 28- indent, opd); \
                 else fprintf(stderr, "    %-11s %-*s", op, 28 - indent, opd); \
             }                                                           \
-            if (g__log__mode_instruct_dia) fprintf(stderr," | %03d %-50s", g_ln_count, s); \
+            if (g__log__mode_instruct_dia) fprintf(stderr," | %03d:%02d %-50s", g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), s); \
             if (g__log__mode_instruct_dia) fprintf(stderr," | %04d %-30s%s\n", __LINE__, __func__, "\033[0m"); \
             else fprintf(stderr,"\n");                                  \
         }                                                               \
@@ -45,7 +45,7 @@
 #define print(...)                                                      \
     do {                                                                \
         if (g__log__level & 1) {                                        \
-            fprintf(stderr,"%s:%04d: info %9s | %s:%d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, g_scope_name.c_str(), g_depth); \
+            fprintf(stderr,"%s:%04d: info %9s | %s:%02d:%02d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), g_scope_name.c_str(), g_depth); \
             fprintf(stderr,__VA_ARGS__);                                \
             fprintf(stderr,"\n");                                       \
         }                                                               \
@@ -54,7 +54,7 @@
 #define printnoln(...)                                                  \
     do {                                                                \
         if (g__log__level & 1) {                                        \
-            fprintf(stderr,"%s:%04d: info %9s | %s:%d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, g_scope_name.c_str(), g_depth); \
+            fprintf(stderr,"%s:%04d: info %9s | %s:%02d:%02d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), g_scope_name.c_str(), g_depth); \
             fprintf(stderr,__VA_ARGS__);                                \
         }                                                               \
     } while (0)
@@ -68,14 +68,14 @@
 
 #define error(...)                                                      \
     do {                                                                \
-        fprintf(stderr,"%s:%04d: error %9s | %s:%d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, g_scope_name.c_str(), g_depth); \
+        fprintf(stderr,"%s:%04d: error %9s | %s:%02d:%02d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), g_scope_name.c_str(), g_depth); \
         fprintf(stderr,__VA_ARGS__);                                    \
         fprintf(stderr,"\n");                                           \
     } while (0)
 
 #define errornoln(...)                                                  \
     do {                                                                \
-        fprintf(stderr,"%s:%04d: error %9s | %s:%d %s:%d | ", __FILE__, __LINE__,__func__, g_filename, g_ln_count, g_scope_name.c_str(), g_depth); \
+        fprintf(stderr,"%s:%04d: error %9s | %s:%02d:%02d %s:%d | ", __FILE__, __LINE__,__func__, g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), g_scope_name.c_str(), g_depth); \
         fprintf(stderr,__VA_ARGS__);                                    \
     } while (0)
 
@@ -87,7 +87,7 @@
 #define warn(...)                                                       \
     do {                                                                \
         if (g__log__level & 1) {                                        \
-            fprintf(stderr,"%s:%04d: warning %9s | %s:%d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, g_scope_name.c_str(), g_depth); \
+            fprintf(stderr,"%s:%04d: warning %9s | %s:%02d:%02d %s:%d | ", __FILE__, __LINE__, __func__, g_filename, g_ln_count, (int)(g__log__cur_pos - g__log__line_begin + 1), g_scope_name.c_str(), g_depth); \
             fprintf(stderr,__VA_ARGS__);                                \
             fprintf(stderr,"\n");                                       \
         }                                                               \
@@ -1088,9 +1088,10 @@ bool ArithmeticExpression::handleOPR(char opr)
 
 void ArithmeticExpression::printErrorLocation() {
     errornoln("\u200B\n");
-    errornoln("`%s`\n", m_arithmetic_expression.c_str());
-    errornoln("%*s^\n", m_parse_pos+1, ""); // for head added "'"
-    errornoln("%*s%d\n", m_parse_pos+1, "", m_parse_pos);
+    errornoln("`%.*s`\n", (int)(g__log__line_end - g__log__line_begin), g__log__line_begin);
+    int pos = (int)(g__log__cur_pos - g__log__line_begin + 1);
+    errornoln("%*s^\n", pos, ""); // for head added "'"
+    errornoln("%*s%d\n", pos, "", pos);
     errornoln("\u200B\n");
 }
 
@@ -3014,7 +3015,14 @@ bool ArithmeticExpression::skipToBalancedRCB(int extra_lcb_count_to_skip) {
 
         if (c == '\n') {
             ++m_ln_count;
+            // for log
             g_ln_count = m_ln_count;
+            int next_char_pos = m_parse_pos+1;
+            if (next_char_pos < size) {
+                g__log__cur_pos = &m_arithmetic_expression[next_char_pos];
+                g__log__line_begin = &m_arithmetic_expression[next_char_pos];
+                g__log__line_end = strchr(&m_arithmetic_expression[next_char_pos], '\n');
+            }
         }
 
         switch(c) {
@@ -3622,6 +3630,18 @@ bool ArithmeticExpression::handleSLH() {
     case '/': {                 // comment: "// ..."
         char c;
         do { c = m_arithmetic_expression[++m_parse_pos]; } while (c != '\n' && c != '\0');
+        if (c == '\n') {
+            ++m_ln_count;
+            // for log
+            g_ln_count = m_ln_count;
+            int size = m_arithmetic_expression.size();
+            int next_char_pos = m_parse_pos+1;
+            if (next_char_pos < size) {
+                g__log__cur_pos = &m_arithmetic_expression[next_char_pos];
+                g__log__line_begin = &m_arithmetic_expression[next_char_pos];
+                g__log__line_end = strchr(&m_arithmetic_expression[next_char_pos], '\n');
+            }
+        }
         m_state_next_certained = m_state_prev != ST_UPPER? m_state_prev: ST_BGN;
         return true;
     }
@@ -3630,6 +3650,17 @@ bool ArithmeticExpression::handleSLH() {
         char c;
         while (m_parse_pos < size) {
             c = m_arithmetic_expression[++m_parse_pos];
+            if (c == '\n') {
+                ++m_ln_count;
+                // for log
+                g_ln_count = m_ln_count;
+                int next_char_pos = m_parse_pos+1;
+                if (next_char_pos < size) {
+                    g__log__cur_pos = &m_arithmetic_expression[next_char_pos];
+                    g__log__line_begin = &m_arithmetic_expression[next_char_pos];
+                    g__log__line_end = strchr(&m_arithmetic_expression[next_char_pos], '\n');
+                }
+            }
             if (c == '*' && nextChar() == '/') {
                 ++m_parse_pos;
                 break;
