@@ -1,3 +1,4 @@
+// result: 1
 function return_nothing() {
     return;
 }

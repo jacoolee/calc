@@ -308,6 +308,7 @@ enum CharType
     CT_RCB,                     // }
     CT_CLN,                     // :
     CT_DBQ,                     // " mainly for string (ipd)
+    CT_SLH,                     // /
 
     CT_UPPER                    // upper bound
 };
@@ -333,6 +334,7 @@ enum ActionType
     AT_RCB,
     AT_CLN,
     AT_DBQ,
+    AT_SLH,
 
     AT_UPPER
 };
@@ -493,6 +495,7 @@ private:
     bool handleRCB();
     bool handleCLN();
     bool handleDBQ();
+    bool handleSLH();
     void handleERR();
 
     bool handleAction(ActionType type, char c);
@@ -528,7 +531,7 @@ private:
     bool skipToBalancedRCB(int extra_lcb_count_to_skip=0);
     void printErrorLocation();
 
-    char nextChar(bool skipWhitespace=true);
+    char nextChar(bool skipWhitespace=false);
     std::string nextToken(int start_pos=-1);
 
     void pushOpr(int);

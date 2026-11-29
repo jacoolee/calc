@@ -1,3 +1,4 @@
+// result: 6765
 function fib(n) {
     if n < 2 {
         return n;
@@ -7,8 +8,4 @@ function fib(n) {
 
 n = 20;
 r = fib(n);
-
-printf("fib(");
-printf(n);
-printf(") = ");
 print(r);

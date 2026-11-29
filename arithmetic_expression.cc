@@ -217,18 +217,18 @@ ArithmeticExpression::m_state_table[ST_UPPER][CT_UPPER] = {
     // //    the second item is the type of process action of the transition                     //
     ///////////////////////////////////////////////////////////////////////////////////////////////
     // Code:
-    //             CT_SPC            CT_OP             CT_NUM 0-9        CT_LP (           CT_RP )           CT_FLG -+         CT_ALP            CT_CMA ,          CT_SMC ;          CT_SEQ =          CT_AMP &          CT_VBR |          CT_EXM !          CT_LCB {          CT_RCB }          CT_CLN :          CT_DBQ "
+    //             CT_SPC            CT_OP             CT_NUM 0-9        CT_LP (           CT_RP )           CT_FLG -+         CT_ALP            CT_CMA ,          CT_SMC ;          CT_SEQ =          CT_AMP &          CT_VBR |          CT_EXM !          CT_LCB {          CT_RCB }          CT_CLN :          CT_DBQ "          AT_SLH /
     //
-    /* ST_BGN */ {{AT_SPC, ST_BGN}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_LPS}, {AT_RPS, ST_UNC}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_SMC, ST_STT}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_ERR, ST_ERR}, {AT_DBQ, ST_NUM}},
-    /* ST_OPR */ {{AT_SPC, ST_OPR}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_LPS}, {AT_ERR, ST_ERR}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_DBQ, ST_NUM}},
-    /* ST_NUM */ {{AT_SPC, ST_NUM}, {AT_OPR, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_RPS, ST_RPS}, {AT_OPR, ST_OPR}, {AT_ERR, ST_ERR}, {AT_CMA, ST_BGN}, {AT_SMC, ST_STT}, {AT_SEQ, ST_UNC}, {AT_AMP, ST_UNC}, {AT_VBR, ST_UNC}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}},
-    /* ST_LPS */ {{AT_SPC, ST_LPS}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_LPS}, {AT_ERR, ST_ERR}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_DBQ, ST_NUM}},
-    /* ST_RPS */ {{AT_SPC, ST_RPS}, {AT_OPR, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_RPS, ST_RPS}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_CMA, ST_BGN}, {AT_SMC, ST_STT}, {AT_SEQ, ST_UNC}, {AT_AMP, ST_UNC}, {AT_VBR, ST_UNC}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}},
-    /* ST_FLG */ {{AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}},
-    /* ST_IDF */ {{AT_SPC, ST_UNC}, {AT_OPR, ST_OPR}, {AT_ALP, ST_IDF}, {AT_LPS, ST_BGN}, {AT_RPS, ST_RPS}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_CMA, ST_BGN}, {AT_SMC, ST_STT}, {AT_SEQ, ST_UNC}, {AT_AMP, ST_UNC}, {AT_VBR, ST_UNC}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_CLN, ST_CLN}, {AT_CLN, ST_CLN}},
-    /* ST_LCB */ {{AT_SPC, ST_LCB}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_BGN}, {AT_ERR, ST_ERR}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_SMC, ST_STT}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_NON, ST_UNC}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}},
-    /* ST_RCB */ {{AT_SPC, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}},
-    /* ST_RCB */ {{AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_SEQ, ST_UNC}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}},
+    /* ST_BGN */ {{AT_SPC, ST_BGN}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_LPS}, {AT_RPS, ST_UNC}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_SMC, ST_STT}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_ERR, ST_ERR}, {AT_DBQ, ST_NUM}, {AT_SLH, ST_UNC}},
+    /* ST_OPR */ {{AT_SPC, ST_OPR}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_LPS}, {AT_ERR, ST_ERR}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_DBQ, ST_NUM}, {AT_SLH, ST_UNC}},
+    /* ST_NUM */ {{AT_SPC, ST_NUM}, {AT_OPR, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_RPS, ST_RPS}, {AT_OPR, ST_OPR}, {AT_ERR, ST_ERR}, {AT_CMA, ST_BGN}, {AT_SMC, ST_STT}, {AT_SEQ, ST_UNC}, {AT_AMP, ST_UNC}, {AT_VBR, ST_UNC}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_SLH, ST_UNC}},
+    /* ST_LPS */ {{AT_SPC, ST_LPS}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_LPS}, {AT_ERR, ST_ERR}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_DBQ, ST_NUM}, {AT_SLH, ST_UNC}},
+    /* ST_RPS */ {{AT_SPC, ST_RPS}, {AT_OPR, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_RPS, ST_RPS}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_CMA, ST_BGN}, {AT_SMC, ST_STT}, {AT_SEQ, ST_UNC}, {AT_AMP, ST_UNC}, {AT_VBR, ST_UNC}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_SLH, ST_UNC}},
+    /* ST_FLG */ {{AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_EXM, ST_OPR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_SLH, ST_UNC}},
+    /* ST_IDF */ {{AT_SPC, ST_UNC}, {AT_OPR, ST_OPR}, {AT_ALP, ST_IDF}, {AT_LPS, ST_BGN}, {AT_RPS, ST_RPS}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_CMA, ST_BGN}, {AT_SMC, ST_STT}, {AT_SEQ, ST_UNC}, {AT_AMP, ST_UNC}, {AT_VBR, ST_UNC}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_RCB, ST_RCB}, {AT_CLN, ST_CLN}, {AT_CLN, ST_CLN}, {AT_SLH, ST_UNC}},
+    /* ST_LCB */ {{AT_SPC, ST_LCB}, {AT_ERR, ST_ERR}, {AT_NUM, ST_NUM}, {AT_LPS, ST_BGN}, {AT_ERR, ST_ERR}, {AT_FLG, ST_FLG}, {AT_ALP, ST_IDF}, {AT_ERR, ST_ERR}, {AT_SMC, ST_STT}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_LCB, ST_LCB}, {AT_NON, ST_UNC}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_SLH, ST_UNC}},
+    /* ST_RCB */ {{AT_SPC, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_NON, ST_UNC}, {AT_SLH, ST_UNC}},
+    /* ST_RCB */ {{AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_SEQ, ST_UNC}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_ERR, ST_ERR}, {AT_SLH, ST_UNC}},
 };
 
 ArithmeticExpression::CharTypeInfo
@@ -250,6 +250,7 @@ ArithmeticExpression::m_char_type_info[] = {
     {CT_RCB, "}"},
     {CT_CLN, ":"},
     {CT_DBQ, "\""},
+    {CT_SLH, "/"},
 
     {CT_UPPER, "CT_UPPER"}
 };
@@ -369,6 +370,7 @@ bool ArithmeticExpression::handleAction(ActionType type, char c)
     case AT_RCB: return handleRCB();
     case AT_CLN: return handleCLN();
     case AT_DBQ: return handleDBQ();
+    case AT_SLH: return handleSLH();
         // more here
     case AT_ERR: handleERR(); return false;
     default:
@@ -404,7 +406,10 @@ CharType ArithmeticExpression::getCharType(int c) {
     if ( ')' == c ) {
         return CT_RP;
     }
-    if ( '*' == c || '/' == c || '^' == c || '>' == c || '<' == c) {
+    if ('/' == c) {             // treat is separately for comment
+        return CT_SLH;
+    }
+    if ( '*' == c || '^' == c || '>' == c || '<' == c) {
         return CT_OP;
     }
     // process CT_OP (+,-) and CT_FLG separately, make
@@ -692,12 +697,13 @@ void ArithmeticExpression::dia(const std::string& marker="") {
         __print(" m_stmt_count = %d", m_stmt_count);
         __print(" m_token_idx = %d", m_token_idx);
 
-        __print(" m_id = \"%s\" m_id_spc_occurred = %s m_lp_count = %d m_lcb_count = %d (init:%d) m_state_next_certained = %s",
+        __print(" m_id = \"%s\" m_id_spc_occurred = %s m_lp_count = %d m_lcb_count = %d (init:%d) m_state_prev = %s, m_state_next_certained = %s",
                 m_id.c_str(),
                 m_id_spc_occurred?"true":"false",
                 m_lp_count,
                 m_lcb_count,
                 m_lcb_count_init,
+                getStateStr(m_state_prev),
                 getStateStr(m_state_next_certained)
             );
 
@@ -1001,19 +1007,12 @@ bool ArithmeticExpression::handleOPR(char opr)
 {
     dia("-:handleOPR:");
 
-    // // comment
-    // bool is_comment = opr == '/' && nextChar(false) == '/';
-    // if (is_comment) {
-    //     handleComment();
-    //     return true;
-    // }
-
     m_state_next_certained = ST_UPPER;
     // state keep unchange
 
     print("m_state: %s, opr: %c, m_state_next_certained: %s", getStateStr(m_state), opr, getStateStr(m_state_next_certained));
     // prev state + '=' -> uncertained state, so refine here.
-    if (opr == 'e') {
+    if (opr == 'e' || opr == '/') {
         m_state_next_certained = ST_OPR;
     }
 
@@ -3567,7 +3566,7 @@ handleRCB_common:
 }
 
 bool ArithmeticExpression::handleCLN() {
-    if (nextChar(false) == '=') return true;
+    if (nextChar() == '=') return true;
     error("':' only allow be part of `:=`");
     printErrorLocation();
     exit(E_GRAMMAR);
@@ -3607,6 +3606,35 @@ bool ArithmeticExpression::handleDBQ() {
     pushOpdStr(dbq_content);
 
     return true;
+}
+
+bool ArithmeticExpression::handleSLH() {
+    char nc = nextChar();
+    print("nc: %c", nc);
+    switch (nc) {
+    case '/': {                 // comment: "// ..."
+        char c;
+        do { c = m_arithmetic_expression[++m_parse_pos]; } while (c != '\n' && c != '\0');
+        m_state_next_certained = m_state_prev != ST_UPPER? m_state_prev: ST_BGN;
+        return true;
+    }
+    case '*': {                 // comment: "/* ... */"
+        int size = m_arithmetic_expression.size();
+        char c;
+        while (m_parse_pos < size) {
+            c = m_arithmetic_expression[++m_parse_pos];
+            if (c == '*' && nextChar() == '/') {
+                ++m_parse_pos;
+                break;
+            }
+        }
+        m_state_next_certained = m_state_prev;
+        return true;
+    }
+    default: {
+        return handleOPR('/');
+    }
+    }
 }
 
 void ArithmeticExpression::pushOpdIdf(std::string idf, bool gen_instruct) {
