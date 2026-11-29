@@ -1019,7 +1019,7 @@ bool ArithmeticExpression::handleOPR(char opr)
 
     print("m_state: %s, opr: %c, m_state_next_certained: %s", getStateStr(m_state), opr, getStateStr(m_state_next_certained));
     // prev state + '=' -> uncertained state, so refine here.
-    if (opr == 'e' || opr == '/') {
+    if (opr == 'a' || opr == 'o' || opr == 'e' || opr == '!' || opr == '/') {
         m_state_next_certained = ST_OPR;
     }
 
@@ -2465,7 +2465,6 @@ bool ArithmeticExpression::handleSEQ() {
     if (hasAtLeastTwoSymbolEqual) {
         // treat it as '==' operator
         ++m_parse_pos;
-        m_state_next_certained = ST_OPR;
         return handleOPR('e');
     } else {
         ContextType ctxt = m_ctxt_stack.top();
@@ -2511,7 +2510,6 @@ bool ArithmeticExpression::handleAMP() {
     if (hasAtLeastTwoAMP) {
         // treat it as '&&' operator
         ++m_parse_pos;
-        m_state_next_certained = ST_OPR;
         return handleOPR('a'); // and
     } else {
         error("single '&' not supported yet");
@@ -2533,7 +2531,6 @@ bool ArithmeticExpression::handleVBR() {
     if (hasAtLeastTwoVBR) {
         // treat it as '||' operator
         ++m_parse_pos;
-        m_state_next_certained = ST_OPR;
         return handleOPR('o'); // or
     } else {
         error("single '|' not supported yet");
@@ -2546,7 +2543,6 @@ bool ArithmeticExpression::handleVBR() {
 
 bool ArithmeticExpression::handleEXM() {
     ++m_token_idx;
-
     // TODO: handleEXM is useless, use handleOPR directly
     return handleOPR('!');
 }
