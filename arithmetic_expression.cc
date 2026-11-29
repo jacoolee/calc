@@ -523,6 +523,13 @@ void ArithmeticExpression::syntax(ContextType t) {
         errornoln("\u200B\n");
         break;
     }
+    case CTXT_STACK_BOTTOM_BASE:
+    case CTXT_BGN:
+    case CTXT_EXP: {
+        errornoln("\tinvalid `expression`\n");
+        errornoln("\u200B\n");
+        break;
+    }
     default: {
         warn("TODO add synatx for contextType: %s", getContextTypeStr(t));
         break;
