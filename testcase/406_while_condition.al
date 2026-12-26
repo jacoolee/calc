@@ -1,5 +1,6 @@
-n=100;
+// result: 9876543210
+n=10;
 while n {
     n=n-1;
-    print(n);
+    printf(n);
 }

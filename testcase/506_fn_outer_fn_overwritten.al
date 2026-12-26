@@ -1,16 +1,17 @@
+// result: /f/fi/overwritten-outer
 function outer() {
-    print("in outer");
+    printf("/outer");
 }
 
 function f() {
-    print("in f");
+    printf("/f");
 
     function outer() {
-        print("i am overwritten-outer");
+        printf("/overwritten-outer");
     }
 
     function fi() {
-        print("in fi");
+        printf("/fi");
         outer();
     }
 

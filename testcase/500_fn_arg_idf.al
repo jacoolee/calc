@@ -1,11 +1,12 @@
+// result: 120
 a=0;
 function f(a) {
-    print(a);
+    printf(a);
 
     a=2;
-    print(a);
+    printf(a);
 }
 
 f(1);
 
-print(a);
+printf(a);

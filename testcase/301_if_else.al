@@ -1,5 +1,6 @@
+// result: 1
 if 1 {
-    2;
+    print(1);
 } else {
-    3;
+    print(2);
 }

@@ -1,8 +1,9 @@
+// result: 9876543210
 i=10;
 
 while i > 0 {
     i = i-1;
-    print(i);
+    printf(i);
     continue;
-    print("never come here");
+    print("unreachable");
 }

@@ -1,15 +1,16 @@
+// result: /f0/fi2/g0
 a=0;
 function f(a) {
-    print("in f");
-    print(a);
+    printf("/f");
+    printf(a);
 
     function fi(a) {
-        print("in fi");
-        print(a);
+        printf("/fi");
+        printf(a);
     }
-
     fi(2);
 }
 
 f(a);
-print(a);
+printf("/g");
+printf(a);

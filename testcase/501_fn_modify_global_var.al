@@ -1,3 +1,4 @@
+// result: 1
 gvar=0;
 
 function f() {
@@ -6,4 +7,4 @@ function f() {
 
 f(1);
 
-print(gvar);
+printf(gvar);

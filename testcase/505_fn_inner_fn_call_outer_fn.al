@@ -1,12 +1,13 @@
+// result: /f/fi/outer
 function outer() {
-    print("in outer");
+    printf("/outer");
 }
 
 function f() {
-    print("in f");
+    printf("/f");
 
     function fi() {
-        print("in fi");
+        printf("/fi");
         outer();
     }
 

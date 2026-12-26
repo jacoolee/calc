@@ -1,6 +1,8 @@
+// result: 1
 n=0;
 while n < 10 {
     n = n+1;
-    print(n);
+    printf(n);
     break;
+    printf("unreachable");
 }

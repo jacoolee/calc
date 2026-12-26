@@ -5,10 +5,10 @@
 .= 261020104324 rename m_stmt as more precise m_ctxt
 = 261020221149 redesign function arguments checking
 .= 261021231749 function return
-= 261024214618 get basic opd (num), basic opr working @priority:high
+.= 261024214618 get basic opd (num), basic opr working @priority:high
 = 261024224601 "if (m_state" => "if top_opd or if context"
 = 261028185819 eval #proposal
-= 261116150012 treat XXX_BLOCK contexts as special cases of CTXT_BGN
-= 261128204709 comment
-= 261128204713 testcase auto verification
-= 261128213617 use raw log_level (1,2,3,4,5,...) for convinent, using shifted value for compare
+.= 261116150012 treat XXX_BLOCK contexts as special cases of CTXT_BGN
+.= 261128204709 comment
+.= 261128204713 testcase auto verification
+x= 261128213617 use raw log_level (1,2,3,4,5,...) for convinent, using shifted value for compare

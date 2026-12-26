@@ -1,3 +1,4 @@
+// result: 543210
 i=10;
 
 while i > 0 {
@@ -9,5 +10,5 @@ while i > 0 {
             }
         }
     }
-    print(i);
+    printf(i);
 }
